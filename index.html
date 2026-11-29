@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasin Photo Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">Y</div>
+    <div>
+      <h1>Yasin Photo Studio</h1>
+      <p>Advanced Photo Editor</p>
+    </div>
+  </div>
+
+  <div class="header-buttons">
+    <button id="undoBtn">↶ Undo</button>
+    <button id="redoBtn">↷ Redo</button>
+    <button id="downloadBtn" class="primary">Download</button>
+  </div>
+</header>
+
+<main class="editor">
+
+  <aside class="sidebar">
+
+    <h2>Tools</h2>
+
+    <label class="upload-btn" for="upload">
+      + Upload Photo
+    </label>
+    <input type="file" id="upload" accept="image/*" hidden>
+
+    <div class="tool-section">
+      <h3>Image Adjustments</h3>
+
+      <label>Brightness</label>
+      <input type="range" id="brightness" min="0" max="200" value="100">
+
+      <label>Contrast</label>
+      <input type="range" id="contrast" min="0" max="200" value="100">
+
+      <label>Saturation</label>
+      <input type="range" id="saturation" min="0" max="200" value="100">
+
+      <label>Blur</label>
+      <input type="range" id="blur" min="0" max="10" value="0">
+
+      <button id="resetBtn" class="tool-btn">Reset Adjustments</button>
+    </div>
+
+    <div class="tool-section">
+      <h3>Crop Tool</h3>
+      <p class="hint">ছবির ওপর মাউস দিয়ে অংশ নির্বাচন করো</p>
+      <button id="cropBtn" class="tool-btn">Crop Selected Area</button>
+      <button id="cancelCropBtn" class="tool-btn">Cancel Crop</button>
+    </div>
+
+    <div class="tool-section">
+      <h3>Text Tool</h3>
+
+      <input type="text" id="textInput" placeholder="এখানে লেখা লিখুন">
+
+      <label>Text Color</label>
+      <input type="color" id="textColor" value="#ffffff">
+
+      <label>Text Size</label>
+      <input type="range" id="textSize" min="15" max="120" value="40">
+
+      <button id="addTextBtn" class="tool-btn">+ Add Text</button>
+      <button id="deleteLayerBtn" class="tool-btn">Delete Selected Layer</button>
+
+      <p class="hint">লেখার ওপর ক্লিক করে টেনে সরানো যাবে।</p>
+    </div>
+
+    <div class="tool-section">
+      <h3>Background</h3>
+      <label>Background Color</label>
+      <input type="color" id="bgColor" value="#ffffff">
+      <p class="hint">স্বচ্ছ ছবির পেছনে রং বসবে।</p>
+    </div>
+
+    <div class="tool-section">
+      <h3>Rotate</h3>
+      <button id="rotateBtn" class="tool-btn">Rotate 90°</button>
+    </div>
+
+  </aside>
+
+  <section class="workspace">
+
+    <div class="workspace-top">
+      <h2>Canvas</h2>
+      <span id="imageInfo">No image selected</span>
+    </div>
+
+    <div class="canvas-container">
+      <canvas id="canvas"></canvas>
+
+      <div id="emptyMessage">
+        <h2>📷</h2>
+        <p>Upload an image to start editing</p>
+      </div>
+    </div>
+
+    <div class="layers-panel">
+      <h3>Layers</h3>
+      <div id="layersList"></div>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
